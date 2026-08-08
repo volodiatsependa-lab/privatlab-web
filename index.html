@@ -728,6 +728,9 @@ function setStatus(kind, text){
   $("#s-dot").className = "dot" + (kind === "ok" ? " ok" : kind === "err" ? " err" : kind === "busy" ? " busy" : "");
   $("#s-text").textContent = text;
   $("#s-retry").classList.toggle("hidden", kind !== "err");
+  // «Синхронізовано» — це очікуваний стан, не інформація. Рядок показуємо,
+  // лише коли щось відбувається (збереження) або треба на щось зважати (помилка).
+  $(".status").classList.toggle("hidden", kind !== "busy" && kind !== "err");
 }
 function syncedText(){
   return data && data.updatedAt ? "синхронізовано · " + fmtStamp(data.updatedAt) : "синхронізовано";
